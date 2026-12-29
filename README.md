@@ -2,6 +2,8 @@
 
 **Level:** Beginner · **Stack:** React 19 + TypeScript + Vite + Tailwind
 
+> You are on the **solution** branch. Switch to `main` for the starter.
+
 Practise controlled inputs, a pure `validate()` function and "show errors after blur" UX in a small sign-up form.
 
 ## Open in StackBlitz

@@ -21,7 +21,22 @@ export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  */
 export function validate(values: FormValues): FormErrors {
   const errors: FormErrors = {};
-  // TODO: add a message to `errors` for each invalid field (use EMAIL_PATTERN for the email).
-  void values;
+
+  if (!values.name.trim()) {
+    errors.name = 'Name is required';
+  }
+
+  if (!values.email.trim()) {
+    errors.email = 'Email is required';
+  } else if (!EMAIL_PATTERN.test(values.email.trim())) {
+    errors.email = 'Enter a valid email address';
+  }
+
+  if (!values.password) {
+    errors.password = 'Password is required';
+  } else if (values.password.length < 8) {
+    errors.password = 'Password must be at least 8 characters';
+  }
+
   return errors;
 }
